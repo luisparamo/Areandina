@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartilla Académica — English for Economics | Areandina</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #7FB536;
+    --green-dark: #5a8a1f;
+    --green-light: #a8d64e;
+    --black: #000000;
+    --white: #ffffff;
+    --gray: #f5f5f5;
+    --gray2: #e8e8e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #0a0a0a;
+    color: #111;
+    overflow-x: hidden;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, #1a3a00 0%, #000 70%);
+  }
+
+  .cover-circles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+
+  .cover-circles circle {
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: .08; r: var(--r0); }
+    50%      { opacity: .18; r: var(--r1); }
+  }
+
+  .cover-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 40px 20px;
+    max-width: 900px;
+  }
+
+  .cover-logo svg { width: 260px; height: auto; margin-bottom: 48px; }
+
+  .cover-badge {
+    display: inline-block;
+    background: var(--green);
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 7px 20px;
+    border-radius: 40px;
+    margin-bottom: 24px;
+  }
+
+  .cover h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .cover h1 span { color: var(--green); }
+
+  .cover-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(255,255,255,.6);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .cover-program {
+    font-size: .95rem;
+    color: rgba(255,255,255,.4);
+    letter-spacing: 1px;
+  }
+
+  .cover-line {
+    width: 80px; height: 4px;
+    background: var(--green);
+    border-radius: 2px;
+    margin: 28px auto;
+  }
+
+  .cover-stats {
+    display: flex; gap: 32px; justify-content: center;
+    margin-top: 40px; flex-wrap: wrap;
+  }
+
+  .stat {
+    background: rgba(127,181,54,.12);
+    border: 1px solid rgba(127,181,54,.3);
+    border-radius: 16px;
+    padding: 16px 28px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: .75rem; color: rgba(255,255,255,.5);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,.3);
+    font-size: .8rem; letter-spacing: 1px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    animation: bobble 2s ease-in-out infinite;
+  }
+
+  @keyframes bobble {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(0,0,0,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--green);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 60px;
+  }
+
+  .nav-logo svg { width: 120px; height: auto; }
+
+  .nav-links {
+    display: flex; gap: 4px;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,.6);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .78rem; font-weight: 700;
+    letter-spacing: .5px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all .2s;
+  }
+
+  .nav-links a:hover {
+    color: #fff;
+    background: rgba(127,181,54,.2);
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+    opacity: .3;
+    min-width: 60px;
+  }
+
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .section-title span { color: var(--green); }
+
+  .section-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, var(--green) 0%, transparent 60%);
+    margin-bottom: 48px;
+  }
+
+  /* ── INTRO ── */
+  .intro-bg { background: #0a0a0a; }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 640px) {
+    .intro-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  .intro-card {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 20px;
+    padding: 32px;
+    transition: border-color .3s, transform .3s;
+  }
+
+  .intro-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+  }
+
+  .intro-card-icon {
+    width: 48px; height: 48px;
+    background: rgba(127,181,54,.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+
+  .intro-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--green); margin-bottom: 10px;
+  }
+
+  .intro-card p {
+    color: rgba(255,255,255,.6);
+    font-size: .92rem; line-height: 1.7;
+  }
+
+  .full-col { grid-column: 1 / -1; }
+
+  /* ── GLOSSARY ── */
+  .glossary-bg { background: #060606; }
+
+  .glossary-search {
+    display: flex; gap: 12px; margin-bottom: 32px; align-items: center;
+  }
+
+  .glossary-search input {
+    flex: 1;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 14px 20px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  .glossary-search input:focus { border-color: var(--green); }
+  .glossary-search input::placeholder { color: #555; }
+
+  .search-icon {
+    background: var(--green);
+    border: none; cursor: pointer;
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    transition: background .2s;
+  }
+
+  .search-icon:hover { background: var(--green-dark); }
+
+  .glossary-counter {
+    color: rgba(255,255,255,.4);
+    font-size: .85rem;
+    margin-bottom: 20px;
+  }
+
+  .glossary-counter span { color: var(--green); font-weight: 700; }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .glossary-grid::-webkit-scrollbar { width: 4px; }
+  .glossary-grid::-webkit-scrollbar-track { background: #111; }
+  .glossary-grid::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
+
+  .term-card {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .term-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--green);
+    transform: scaleY(0);
+    transition: transform .25s;
+  }
+
+  .term-card:hover::before { transform: scaleY(1); }
+
+  .term-card:hover {
+    border-color: rgba(127,181,54,.4);
+    background: #161616;
+    transform: translateX(4px);
+  }
+
+  .term-card.hidden { display: none; }
+
+  .term-en {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .9rem; font-weight: 700;
+    color: var(--green); margin-bottom: 4px;
+  }
+
+  .term-es {
+    font-size: .78rem;
+    color: rgba(255,255,255,.35);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+
+  .term-def {
+    font-size: .8rem;
+    color: rgba(255,255,255,.55);
+    line-height: 1.5;
+    display: none;
+  }
+
+  .term-card.expanded .term-def { display: block; }
+  .term-card.expanded { border-color: rgba(127,181,54,.5); background: #161616; }
+
+  /* ── PHRASES ── */
+  .phrases-bg { background: #0a0a0a; }
+
+  .phrase-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .phrase-item {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 14px;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+
+  .phrase-item:hover { border-color: rgba(127,181,54,.4); }
+
+  .phrase-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 24px;
+  }
+
+  .phrase-num {
+    width: 32px; height: 32px;
+    background: rgba(127,181,54,.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .75rem; font-weight: 900;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  .phrase-en {
+    flex: 1;
+    font-weight: 700;
+    font-size: .9rem;
+    color: #fff;
+  }
+
+  .phrase-context {
+    font-size: .72rem;
+    color: rgba(255,255,255,.35);
+    background: rgba(127,181,54,.1);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-style: italic;
+    flex-shrink: 0;
+  }
+
+  .phrase-arrow {
+    color: var(--green);
+    font-size: .8rem;
+    flex-shrink: 0;
+    transition: transform .2s;
+  }
+
+  .phrase-item.open .phrase-arrow { transform: rotate(180deg); }
+
+  .phrase-body {
+    display: none;
+    padding: 0 24px 18px;
+    border-top: 1px solid #1e1e1e;
+    padding-top: 14px;
+  }
+
+  .phrase-item.open .phrase-body { display: block; }
+
+  .phrase-es {
+    font-size: .88rem;
+    color: rgba(255,255,255,.5);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ── ACTIVITIES ── */
+  .activities-bg { background: #060606; }
+
+  .activity-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .act-tab {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 10px;
+    padding: 8px 18px;
+    color: rgba(255,255,255,.5);
+    font-family: 'Montserrat', sans-serif;
+    font-size: .8rem; font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .act-tab.active, .act-tab:hover {
+    background: var(--green);
+    color: #000;
+    border-color: var(--green);
+  }
+
+  .activity-panel { display: none; }
+  .activity-panel.active { display: block; }
+
+  .activity-box {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 20px;
+    padding: 36px;
+  }
+
+  .activity-box h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem; font-weight: 900;
+    color: var(--green); margin-bottom: 8px;
+  }
+
+  .activity-box p {
+    color: rgba(255,255,255,.5);
+    font-size: .88rem; margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  /* Matching */
+  .match-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+
+  .match-item {
+    background: #1a1a1a;
+    border: 1.5px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: .88rem;
+    color: rgba(255,255,255,.7);
+    cursor: pointer;
+    transition: all .2s;
+    user-select: none;
+  }
+
+  .match-item:hover { border-color: var(--green); color: #fff; }
+  .match-item.selected { border-color: var(--green); background: rgba(127,181,54,.1); color: #fff; }
+  .match-item.correct { border-color: #4caf50; background: rgba(76,175,80,.1); color: #4caf50; }
+  .match-item.wrong { border-color: #f44336; background: rgba(244,67,54,.1); color: #f44336; }
+
+  .match-term { font-weight: 700; color: var(--green); font-size: .8rem; }
+
+  /* Fill blank */
+  .blank-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .blank-item {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .blank-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .75rem; font-weight: 700;
+    color: var(--green);
+    min-width: 20px;
+  }
+
+  .blank-text { color: rgba(255,255,255,.7); font-size: .88rem; flex: 1; min-width: 200px; }
+
+  .blank-input {
+    background: #0a0a0a;
+    border: 1.5px solid #333;
+    border-radius: 8px;
+    padding: 6px 14px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: .88rem;
+    width: 160px;
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  .blank-input:focus { border-color: var(--green); }
+  .blank-input.correct { border-color: #4caf50; color: #4caf50; }
+  .blank-input.wrong { border-color: #f44336; color: #f44336; }
+
+  /* True/False */
+  .tf-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .tf-item {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+
+  .tf-text { flex: 1; color: rgba(255,255,255,.7); font-size: .88rem; line-height: 1.5; }
+
+  .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+  .tf-btn {
+    padding: 6px 16px;
+    border-radius: 8px;
+    border: 1.5px solid #333;
+    background: transparent;
+    color: rgba(255,255,255,.5);
+    font-family: 'Montserrat', sans-serif;
+    font-size: .78rem; font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .tf-btn:hover { border-color: var(--green); color: var(--green); }
+  .tf-btn.correct { border-color: #4caf50; background: rgba(76,175,80,.15); color: #4caf50; }
+  .tf-btn.wrong { border-color: #f44336; background: rgba(244,67,54,.1); color: #f44336; }
+
+  /* Multiple choice */
+  .mc-question { margin-bottom: 28px; }
+
+  .mc-q-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .92rem; font-weight: 700;
+    color: #fff; margin-bottom: 14px;
+  }
+
+  .mc-options { display: flex; flex-direction: column; gap: 8px; }
+
+  .mc-opt {
+    display: flex; align-items: center; gap: 12px;
+    background: #1a1a1a;
+    border: 1.5px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .mc-opt:hover { border-color: var(--green); }
+  .mc-opt.selected { border-color: var(--green); background: rgba(127,181,54,.08); }
+  .mc-opt.correct { border-color: #4caf50; background: rgba(76,175,80,.1); }
+  .mc-opt.wrong { border-color: #f44336; background: rgba(244,67,54,.08); }
+
+  .mc-letter {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: #0a0a0a;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .8rem; font-weight: 700;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  .mc-label { color: rgba(255,255,255,.7); font-size: .88rem; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green);
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .85rem; font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none; cursor: pointer;
+    transition: background .2s, transform .15s;
+    letter-spacing: .5px;
+    margin-top: 20px;
+  }
+
+  .btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--green);
+    border: 1.5px solid var(--green);
+  }
+
+  .btn-outline:hover { background: rgba(127,181,54,.1); }
+
+  /* Score */
+  .score-toast {
+    display: none;
+    background: #1a1a1a;
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin-top: 16px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .9rem; font-weight: 700;
+  }
+
+  .score-toast.show { display: block; }
+  .score-toast .score-val { color: var(--green); font-size: 1.4rem; }
+
+  /* Reading passage */
+  .passage {
+    background: #1a1a1a;
+    border-left: 4px solid var(--green);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    font-size: .9rem;
+    color: rgba(255,255,255,.65);
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .reading-q { display: flex; flex-direction: column; gap: 16px; }
+
+  .rq-item { }
+
+  .rq-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .82rem; font-weight: 700;
+    color: var(--green); margin-bottom: 6px;
+  }
+
+  .rq-input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1.5px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: .88rem;
+    outline: none;
+    resize: vertical; min-height: 60px;
+    transition: border-color .2s;
+  }
+
+  .rq-input:focus { border-color: var(--green); }
+
+  /* Translate */
+  .trans-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+
+  .trans-table th {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .75rem; font-weight: 700;
+    color: rgba(255,255,255,.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    text-align: left;
+  }
+
+  .trans-table td {
+    background: #1a1a1a;
+    padding: 10px 16px;
+    vertical-align: middle;
+  }
+
+  .trans-table tr td:first-child { border-radius: 10px 0 0 10px; }
+  .trans-table tr td:last-child { border-radius: 0 10px 10px 0; }
+
+  .trans-table .t-term {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: .85rem;
+    color: var(--green);
+  }
+
+  .trans-input {
+    width: 100%;
+    background: #0a0a0a;
+    border: 1.5px solid #333;
+    border-radius: 8px;
+    padding: 7px 12px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: .85rem;
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  .trans-input:focus { border-color: var(--green); }
+
+  /* ANSWER KEY */
+  .answers-bg { background: #0a0a0a; }
+
+  .answer-section { margin-bottom: 36px; }
+
+  .answer-section h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--green); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .answer-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .ans-pill {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: .82rem;
+    color: rgba(255,255,255,.6);
+  }
+
+  .ans-pill strong { color: var(--green); }
+
+  .ans-note {
+    background: rgba(127,181,54,.07);
+    border: 1px solid rgba(127,181,54,.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: .85rem;
+    color: rgba(255,255,255,.55);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #000;
+    border-top: 2px solid var(--green);
+    padding: 48px 24px 32px;
+    text-align: center;
+  }
+
+  footer svg { width: 160px; margin-bottom: 16px; }
+
+  footer p {
+    color: rgba(255,255,255,.3);
+    font-size: .8rem;
+    line-height: 1.7;
+  }
+
+  footer strong { color: var(--green); }
+
+  /* Stripe decoration */
+  .stripe {
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--green) 0px, var(--green) 20px,
+      #000 20px, #000 24px
+    );
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ COVER ═══════════════════════ -->
+<section class="cover" id="inicio">
+  <div class="cover-bg"></div>
+
+  <svg class="cover-circles" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <circle cx="100" cy="100" r="180" fill="none" stroke="#7FB536" stroke-width="1" style="--r0:180;--r1:210" opacity=".07"/>
+    <circle cx="1100" cy="600" r="220" fill="none" stroke="#7FB536" stroke-width="1" style="--r0:220;--r1:260" opacity=".07"/>
+    <circle cx="600" cy="350" r="300" fill="none" stroke="#7FB536" stroke-width=".5" style="--r0:300;--r1:340" opacity=".05"/>
+    <circle cx="200" cy="650" r="100" fill="rgba(127,181,54,.04)"/>
+    <circle cx="950" cy="80" r="130" fill="rgba(127,181,54,.04)"/>
+  </svg>
+
+  <div class="cover-content">
+    <!-- Logo SVG inline -->
+    <div class="cover-logo">
+      <svg viewBox="0 0 500 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- AREANDINA wordmark recreation -->
+        <text x="10" y="72" font-family="Arial Black, sans-serif" font-weight="900" font-size="72" fill="#7FB536" letter-spacing="-2">AREANDINA</text>
+        <text x="10" y="100" font-family="Arial, sans-serif" font-size="16" fill="#7FB536" letter-spacing="1">Fundación Universitaria del Área Andina</text>
+      </svg>
+    </div>
+
+    <div class="cover-badge">Programa de Economía · 2026</div>
+
+    <h1>Academic<br><span>Booklet</span></h1>
+    <div class="cover-sub">English for Economics</div>
+    <div class="cover-program">Fundación Universitaria del Área Andina</div>
+
+    <div class="cover-line"></div>
+
+    <div class="cover-stats">
+      <div class="stat">
+        <div class="stat-num">60</div>
+        <div class="stat-label">Key Terms</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">20</div>
+        <div class="stat-label">Phrases</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Activities</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Explorar</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 3v10M3 8l5 5 5-5" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav class="nav">
+  <div class="nav-logo">
+    <svg viewBox="0 0 300 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="4" y="38" font-family="Arial Black,sans-serif" font-weight="900" font-size="38" fill="#7FB536" letter-spacing="-1">AREANDINA</text>
+    </svg>
+  </div>
+  <div class="nav-links">
+    <a href="#intro">Intro</a>
+    <a href="#glossary">Glosario</a>
+    <a href="#phrases">Frases</a>
+    <a href="#activities">Actividades</a>
+    <a href="#answers">Respuestas</a>
+  </div>
+</nav>
+
+<div class="stripe"></div>
+
+<!-- ═══════════════════════ INTRO ═══════════════════════ -->
+<div style="background:#0a0a0a;" id="intro">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">Intro<span>ducción</span></div>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="intro-card-icon">🎯</div>
+        <h3>Purpose &amp; Scope</h3>
+        <p>This Academic Booklet has been designed as a comprehensive reference guide for students enrolled in the Economics program. Its primary objective is to provide essential English vocabulary, key phrases, and practical exercises that will enhance academic communication skills within the field of economics.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">🌍</div>
+        <h3>Context</h3>
+        <p>In today's globalized economy, proficiency in English is not merely an academic requirement — it is a professional necessity. Economic research, international financial reports, academic journals, and global policy documents are predominantly written and discussed in English.</p>
+      </div>
+      <div class="intro-card full-col">
+        <div class="intro-card-icon">📚</div>
+        <h3>Summary of Contents</h3>
+        <p>This booklet is organized into four main sections: (1) a 60-term essential glossary with definitions and translations, (2) 20 practical phrases for academic and professional use, (3) six varied practice activities to reinforce learning, and (4) an answer key for self-assessment.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ═══════════════════════ GLOSSARY ═══════════════════════ -->
+<div style="background:#060606;" id="glossary">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">Essential <span>Glossary</span></div>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="glossary-search">
+      <input type="text" id="glossSearch" placeholder="Search a term… (e.g. inflation, GDP, market)" oninput="filterGlossary()">
+      <button class="search-icon" onclick="filterGlossary()">🔍</button>
+    </div>
+    <div class="glossary-counter">Showing <span id="termCount">60</span> of 60 terms · Click any card to expand definition</div>
+
+    <div class="glossary-grid" id="glossGrid"></div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ═══════════════════════ PHRASES ═══════════════════════ -->
+<div style="background:#0a0a0a;" id="phrases">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">Useful <span>Phrases</span></div>
+    </div>
+    <div class="section-divider"></div>
+    <p style="color:rgba(255,255,255,.45); font-size:.9rem; margin-bottom:28px; line-height:1.6;">
+      The following 20 phrases are commonly used in academic and professional economics contexts. Click any phrase to reveal the Spanish translation and context.
+    </p>
+
+    <div class="phrase-list" id="phraseList"></div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ═══════════════════════ ACTIVITIES ═══════════════════════ -->
+<div style="background:#060606;" id="activities">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">Practice <span>Activities</span></div>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="activity-tabs">
+      <button class="act-tab active" onclick="switchTab(0)">Act. 1 — Matching</button>
+      <button class="act-tab" onclick="switchTab(1)">Act. 2 — Fill in</button>
+      <button class="act-tab" onclick="switchTab(2)">Act. 3 — True/False</button>
+      <button class="act-tab" onclick="switchTab(3)">Act. 4 — Multiple Choice</button>
+      <button class="act-tab" onclick="switchTab(4)">Act. 5 — Reading</button>
+      <button class="act-tab" onclick="switchTab(5)">Act. 6 — Translate</button>
+    </div>
+
+    <!-- ACT 1 -->
+    <div class="activity-panel active" id="act0">
+      <div class="activity-box">
+        <h3>Activity 1 — Matching: Term and Definition</h3>
+        <p>Click a term in the left column, then click its matching definition on the right. Correct matches will turn green.</p>
+        <div class="match-grid">
+          <div class="match-col" id="matchTerms"></div>
+          <div class="match-col" id="matchDefs"></div>
+        </div>
+        <div id="matchScore" class="score-toast"></div>
+        <button class="btn" onclick="checkMatch()">✓ Check Answers</button>
+        <button class="btn btn-outline" onclick="resetMatch()" style="margin-left:10px">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- ACT 2 -->
+    <div class="activity-panel" id="act1">
+      <div class="activity-box">
+        <h3>Activity 2 — Fill in the Blank</h3>
+        <p>Complete each sentence using the correct term from the word bank below.</p>
+        <div style="background:#1a1a1a; border-radius:12px; padding:14px 20px; margin-bottom:24px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <span style="color:rgba(255,255,255,.4); font-size:.8rem; font-weight:700; font-family:'Montserrat',sans-serif; letter-spacing:1px;">WORD BANK:</span>
+          <span style="color:var(--green); font-size:.85rem; font-weight:700;">inflation</span><span style="color:#333">|</span>
+          <span style="color:var(--green); font-size:.85rem; font-weight:700;">recession</span><span style="color:#333">|</span>
+          <span style="color:var(--green); font-size:.85rem; font-weight:700;">elasticity</span><span style="color:#333">|</span>
+          <span style="color:var(--green); font-size:.85rem; font-weight:700;">subsidy</span><span style="color:#333">|</span>
+          <span style="color:var(--green); font-size:.85rem; font-weight:700;">equilibrium</span><span style="color:#333">|</span>
+          <span style="color:var(--green); font-size:.85rem; font-weight:700;">fiscal policy</span>
+        </div>
+        <div class="blank-list" id="blankList"></div>
+        <div id="blankScore" class="score-toast"></div>
+        <button class="btn" onclick="checkBlanks()">✓ Check Answers</button>
+        <button class="btn btn-outline" onclick="resetBlanks()" style="margin-left:10px">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- ACT 3 -->
+    <div class="activity-panel" id="act2">
+      <div class="activity-box">
+        <h3>Activity 3 — True or False</h3>
+        <p>Read each statement and click TRUE or FALSE. Correct the false statements in your notes.</p>
+        <div class="tf-list" id="tfList"></div>
+        <div id="tfScore" class="score-toast"></div>
+        <button class="btn" onclick="checkTF()">✓ Check Answers</button>
+        <button class="btn btn-outline" onclick="resetTF()" style="margin-left:10px">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- ACT 4 -->
+    <div class="activity-panel" id="act3">
+      <div class="activity-box">
+        <h3>Activity 4 — Multiple Choice</h3>
+        <p>Select the best answer for each question.</p>
+        <div id="mcList"></div>
+        <div id="mcScore" class="score-toast"></div>
+        <button class="btn" onclick="checkMC()">✓ Check Answers</button>
+        <button class="btn btn-outline" onclick="resetMC()" style="margin-left:10px">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- ACT 5 -->
+    <div class="activity-panel" id="act4">
+      <div class="activity-box">
+        <h3>Activity 5 — Reading Comprehension</h3>
+        <p>Read the passage and answer the questions in complete English sentences.</p>
+        <div class="passage">
+          The 2008 Global Financial Crisis was triggered by the collapse of the housing market in the United States. Banks had issued high-risk mortgage loans to borrowers who could not afford to repay them. When housing prices fell, many homeowners defaulted on their loans, causing massive losses for financial institutions. Governments responded with large fiscal stimulus packages and central banks lowered interest rates to near zero to encourage borrowing and investment. The crisis demonstrated the interconnectedness of global financial markets and the importance of financial regulation.
+        </div>
+        <div class="reading-q">
+          <div class="rq-item"><div class="rq-label">1. What was the primary cause of the 2008 financial crisis?</div><textarea class="rq-input" placeholder="Write your answer here…"></textarea></div>
+          <div class="rq-item"><div class="rq-label">2. How did governments respond to the crisis?</div><textarea class="rq-input" placeholder="Write your answer here…"></textarea></div>
+          <div class="rq-item"><div class="rq-label">3. What does this crisis reveal about global financial markets?</div><textarea class="rq-input" placeholder="Write your answer here…"></textarea></div>
+          <div class="rq-item"><div class="rq-label">4. Define 'fiscal stimulus' based on the context of the passage.</div><textarea class="rq-input" placeholder="Write your answer here…"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 6 -->
+    <div class="activity-panel" id="act5">
+      <div class="activity-box">
+        <h3>Activity 6 — Translate and Use in Context</h3>
+        <p>Translate the economic terms into Spanish. Then write one original sentence in English using each term.</p>
+        <table class="trans-table">
+          <thead>
+            <tr>
+              <th>Term in English</th>
+              <th>Spanish Translation</th>
+              <th>Your Sentence in English</th>
+            </tr>
+          </thead>
+          <tbody id="transTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ═══════════════════════ ANSWER KEY ═══════════════════════ -->
+<div style="background:#0a0a0a;" id="answers">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title">Answer <span>Key</span></div>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="answer-section">
+      <h3>📝 Activity 1 — Matching</h3>
+      <div class="answer-pills">
+        <div class="ans-pill"><strong>1</strong> → c (Scarcity: limited resources)</div>
+        <div class="ans-pill"><strong>2</strong> → a (GDP: total monetary value)</div>
+        <div class="ans-pill"><strong>3</strong> → b (Tariff: tax on imports)</div>
+        <div class="ans-pill"><strong>4</strong> → e (Monopoly: single dominant seller)</div>
+        <div class="ans-pill"><strong>5</strong> → d (Liquidity: asset to cash)</div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <h3>📝 Activity 2 — Fill in the Blank</h3>
+      <div class="answer-pills">
+        <div class="ans-pill"><strong>1.</strong> subsidy</div>
+        <div class="ans-pill"><strong>2.</strong> equilibrium</div>
+        <div class="ans-pill"><strong>3.</strong> inflation</div>
+        <div class="ans-pill"><strong>4.</strong> recession</div>
+        <div class="ans-pill"><strong>5.</strong> fiscal policy</div>
+        <div class="ans-pill"><strong>6.</strong> elasticity</div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <h3>📝 Activity 3 — True or False</h3>
+      <div class="answer-pills">
+        <div class="ans-pill"><strong>1.</strong> TRUE</div>
+        <div class="ans-pill"><strong>2.</strong> FALSE — A budget <em>deficit</em> occurs when spending exceeds revenue.</div>
+        <div class="ans-pill"><strong>3.</strong> FALSE — Deflation is a sustained <em>decrease</em> in prices.</div>
+        <div class="ans-pill"><strong>4.</strong> TRUE</div>
+        <div class="ans-pill"><strong>5.</strong> TRUE</div>
+        <div class="ans-pill"><strong>6.</strong> TRUE</div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <h3>📝 Activity 4 — Multiple Choice</h3>
+      <div class="answer-pills">
+        <div class="ans-pill"><strong>1.</strong> b) The value of the next best alternative foregone</div>
+        <div class="ans-pill"><strong>2.</strong> c) Demand decreases</div>
+        <div class="ans-pill"><strong>3.</strong> c) The Central Bank</div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <h3>📝 Activities 5 &amp; 6 — Open-ended (Sample Answers)</h3>
+      <div class="ans-note">
+        <strong style="color:var(--green)">Activity 5:</strong> (1) Collapse of the housing market / high-risk mortgages. (2) Fiscal stimulus packages, lower interest rates. (3) Global interconnectedness of markets. (4) Government spending to stimulate economic activity.<br><br>
+        <strong style="color:var(--green)">Activity 6:</strong> Inflation → Inflación | Trade Deficit → Déficit comercial | Opportunity Cost → Costo de oportunidad | Monetary Policy → Política monetaria | Unemployment Rate → Tasa de desempleo.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<div class="stripe"></div>
+<footer>
+  <svg viewBox="0 0 340 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <text x="4" y="42" font-family="Arial Black,sans-serif" font-weight="900" font-size="42" fill="#7FB536" letter-spacing="-1">AREANDINA</text>
+  </svg>
+  <p>
+    <strong>Fundación Universitaria del Área Andina</strong><br>
+    Programa de Economía · Academic Booklet — English for Economics · 2026<br>
+    <span style="color:rgba(255,255,255,.2)">Diseñado para el aprendizaje activo e interactivo</span>
+  </p>
+</footer>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────
+
+const glossaryData = [
+  {en:"Aggregate Demand",es:"Demanda agregada",def:"The total demand for goods and services in an economy at a given price level and time."},
+  {en:"Aggregate Supply",es:"Oferta agregada",def:"The total supply of goods and services produced within an economy at a given overall price level."},
+  {en:"Amortization",es:"Amortización",def:"The process of gradually paying off a debt through regular payments of principal and interest."},
+  {en:"Asset",es:"Activo",def:"Any resource owned by an individual or organization that has economic value."},
+  {en:"Balance of Payments",es:"Balanza de pagos",def:"A record of all financial transactions between a country and the rest of the world."},
+  {en:"Balance of Trade",es:"Balanza comercial",def:"The difference in value between a country's imports and exports."},
+  {en:"Barrier to Entry",es:"Barrera de entrada",def:"Any obstacle that prevents new firms from entering a market."},
+  {en:"Bond",es:"Bono",def:"A fixed-income debt instrument issued by governments or corporations to raise capital."},
+  {en:"Budget Deficit",es:"Déficit presupuestario",def:"When a government's spending exceeds its revenue in a fiscal period."},
+  {en:"Business Cycle",es:"Ciclo económico",def:"The recurring pattern of economic expansion and contraction in an economy."},
+  {en:"Capital",es:"Capital",def:"Wealth in the form of money or assets used to produce more wealth."},
+  {en:"Capital Gains",es:"Ganancias de capital",def:"The profit earned from the sale of an asset at a price higher than its purchase cost."},
+  {en:"Comparative Advantage",es:"Ventaja comparativa",def:"The ability to produce a good at a lower opportunity cost than another producer."},
+  {en:"Consumer Price Index (CPI)",es:"Índice de precios al consumidor",def:"A measure that tracks changes in the price level of a basket of consumer goods and services."},
+  {en:"Deadweight Loss",es:"Pérdida irrecuperable de eficiencia",def:"The loss of economic efficiency when equilibrium is not achievable or not achieved."},
+  {en:"Deflation",es:"Deflación",def:"A sustained decrease in the general price level of goods and services in an economy."},
+  {en:"Demand Curve",es:"Curva de demanda",def:"A graphical representation of the relationship between price and quantity demanded."},
+  {en:"Depreciation",es:"Depreciación",def:"A decrease in the value of an asset over time, or a fall in a currency's exchange rate."},
+  {en:"Economic Growth",es:"Crecimiento económico",def:"An increase in the production capacity of an economy over time."},
+  {en:"Elasticity",es:"Elasticidad",def:"The measure of how responsive quantity demanded or supplied is to a change in price."},
+  {en:"Equilibrium",es:"Equilibrio",def:"The state in which market supply and demand balance each other and prices remain stable."},
+  {en:"Exchange Rate",es:"Tipo de cambio",def:"The price at which one currency can be exchanged for another."},
+  {en:"Externality",es:"Externalidad",def:"A cost or benefit that affects parties not directly involved in a transaction."},
+  {en:"Fiscal Policy",es:"Política fiscal",def:"The use of government spending and taxation to influence the economy."},
+  {en:"Free Market",es:"Libre mercado",def:"An economic system where prices are determined by unrestricted competition."},
+  {en:"GDP (Gross Domestic Product)",es:"Producto Interno Bruto (PIB)",def:"The total monetary value of all goods and services produced within a country in a given period."},
+  {en:"GNP (Gross National Product)",es:"Producto Nacional Bruto (PNB)",def:"The total value of goods and services produced by a country's residents, regardless of location."},
+  {en:"Human Capital",es:"Capital humano",def:"The economic value of a worker's experience, skills, knowledge, and abilities."},
+  {en:"Hyperinflation",es:"Hiperinflación",def:"Extremely rapid or out-of-control inflation, typically exceeding 50% per month."},
+  {en:"Inflation",es:"Inflación",def:"The rate at which the general level of prices for goods and services rises over time."},
+  {en:"Interest Rate",es:"Tasa de interés",def:"The proportion of a loan charged as interest to the borrower, typically per year."},
+  {en:"Invisible Hand",es:"Mano invisible",def:"Adam Smith's concept that individuals acting in self-interest benefit society as a whole."},
+  {en:"Keynesian Economics",es:"Economía keynesiana",def:"An economic theory advocating for government intervention to stabilize the economy."},
+  {en:"Labor Force",es:"Fuerza laboral",def:"The segment of the population that is either employed or actively seeking employment."},
+  {en:"Laissez-faire",es:"Laissez-faire (no intervencionismo)",def:"An economic doctrine opposed to government interference in commercial affairs."},
+  {en:"Law of Demand",es:"Ley de la demanda",def:"The principle that, all else being equal, demand for a good decreases as its price increases."},
+  {en:"Law of Supply",es:"Ley de la oferta",def:"The principle that, all else being equal, supply of a good increases as its price increases."},
+  {en:"Liability",es:"Pasivo",def:"A financial obligation or debt owed by an individual or organization."},
+  {en:"Liquidity",es:"Liquidez",def:"The ease with which an asset can be converted into cash without affecting its market price."},
+  {en:"Macroeconomics",es:"Macroeconomía",def:"The branch of economics that studies the behavior of the economy as a whole."},
+  {en:"Market Failure",es:"Falla de mercado",def:"A situation where the allocation of goods and services by a free market is not efficient."},
+  {en:"Microeconomics",es:"Microeconomía",def:"The branch of economics that studies individual consumers and firms."},
+  {en:"Monetary Policy",es:"Política monetaria",def:"Central bank actions that manage the money supply and interest rates."},
+  {en:"Monopoly",es:"Monopolio",def:"A market structure where a single seller dominates the entire market."},
+  {en:"Multiplier Effect",es:"Efecto multiplicador",def:"The proportional increase in income resulting from an injection of spending."},
+  {en:"Oligopoly",es:"Oligopolio",def:"A market dominated by a small number of large firms."},
+  {en:"Opportunity Cost",es:"Costo de oportunidad",def:"The value of the next best alternative foregone when making a decision."},
+  {en:"Price Ceiling",es:"Precio máximo",def:"A government-set maximum price for a good or service."},
+  {en:"Price Floor",es:"Precio mínimo",def:"A government-set minimum price for a good or service."},
+  {en:"Private Sector",es:"Sector privado",def:"The part of the economy that is run by private individuals and companies."},
+  {en:"Public Goods",es:"Bienes públicos",def:"Goods that are non-excludable and non-rivalrous, typically provided by the government."},
+  {en:"Recession",es:"Recesión",def:"A period of temporary economic decline, generally identified by two consecutive quarters of GDP decline."},
+  {en:"Scarcity",es:"Escasez",def:"The fundamental economic problem of limited resources relative to unlimited wants."},
+  {en:"Stagflation",es:"Estanflación",def:"A situation of high inflation combined with stagnant economic growth and high unemployment."},
+  {en:"Subsidy",es:"Subsidio",def:"Financial assistance granted by the government to support an industry or activity."},
+  {en:"Supply Chain",es:"Cadena de suministro",def:"The network of individuals, organizations, and activities involved in producing and distributing a product."},
+  {en:"Supply Curve",es:"Curva de oferta",def:"A graphical representation of the relationship between price and quantity supplied."},
+  {en:"Tariff",es:"Arancel",def:"A tax imposed by a government on imported goods."},
+  {en:"Trade Deficit",es:"Déficit comercial",def:"When a country's imports exceed its exports in value."},
+  {en:"Unemployment Rate",es:"Tasa de desempleo",def:"The percentage of the labor force that is jobless and actively seeking employment."}
+];
+
+const phrasesData = [
+  {n:1,en:"Could you please elaborate on that economic concept?",es:"¿Podría explicar ese concepto económico con más detalle?",ctx:"Academic discussion"},
+  {n:2,en:"The data suggests a strong correlation between inflation and unemployment.",es:"Los datos sugieren una fuerte correlación entre la inflación y el desempleo.",ctx:"Data analysis"},
+  {n:3,en:"According to the latest GDP figures, the economy is recovering.",es:"Según las últimas cifras del PIB, la economía se está recuperando.",ctx:"Economic reporting"},
+  {n:4,en:"The central bank has decided to raise interest rates by 25 basis points.",es:"El banco central ha decidido subir las tasas de interés en 25 puntos básicos.",ctx:"Monetary policy"},
+  {n:5,en:"Supply chain disruptions have contributed to inflationary pressures.",es:"Las interrupciones en la cadena de suministro han contribuido a las presiones inflacionarias.",ctx:"Market analysis"},
+  {n:6,en:"Could you clarify the difference between fiscal and monetary policy?",es:"¿Podría aclarar la diferencia entre política fiscal y política monetaria?",ctx:"Academic clarification"},
+  {n:7,en:"The opportunity cost of this investment must be carefully considered.",es:"El costo de oportunidad de esta inversión debe considerarse cuidadosamente.",ctx:"Investment analysis"},
+  {n:8,en:"This graph illustrates the relationship between supply, demand, and price equilibrium.",es:"Este gráfico ilustra la relación entre oferta, demanda y equilibrio de precios.",ctx:"Data presentation"},
+  {n:9,en:"The unemployment rate has fallen to its lowest level in a decade.",es:"La tasa de desempleo ha caído a su nivel más bajo en una década.",ctx:"Economic reporting"},
+  {n:10,en:"Externalities must be accounted for in any cost-benefit analysis.",es:"Las externalidades deben tenerse en cuenta en cualquier análisis costo-beneficio.",ctx:"Policy evaluation"},
+  {n:11,en:"I would like to propose that we examine the long-term fiscal implications.",es:"Me gustaría proponer que examinemos las implicaciones fiscales a largo plazo.",ctx:"Policy discussion"},
+  {n:12,en:"The elasticity of demand for this product appears to be relatively inelastic.",es:"La elasticidad de la demanda de este producto parece ser relativamente inelástica.",ctx:"Market analysis"},
+  {n:13,en:"Could you walk me through the key assumptions of this economic model?",es:"¿Podría explicarme los supuestos clave de este modelo económico?",ctx:"Academic inquiry"},
+  {n:14,en:"In conclusion, the evidence supports a Keynesian approach to the current recession.",es:"En conclusión, la evidencia respalda un enfoque keynesiano para la recesión actual.",ctx:"Academic writing"},
+  {n:15,en:"The trade deficit has widened significantly due to increased import volumes.",es:"El déficit comercial se ha ampliado significativamente debido al aumento del volumen de importaciones.",ctx:"Trade analysis"},
+  {n:16,en:"This policy may generate a multiplier effect on aggregate demand.",es:"Esta política puede generar un efecto multiplicador en la demanda agregada.",ctx:"Policy analysis"},
+  {n:17,en:"To what extent does comparative advantage explain international trade patterns?",es:"¿En qué medida explica la ventaja comparativa los patrones del comercio internacional?",ctx:"Research question"},
+  {n:18,en:"The risk of stagflation has increased given the current macroeconomic conditions.",es:"El riesgo de estanflación ha aumentado dadas las condiciones macroeconómicas actuales.",ctx:"Economic forecast"},
+  {n:19,en:"Public goods are typically underprovided by the private sector due to market failure.",es:"Los bienes públicos generalmente son subministrados por el sector privado debido a fallas del mercado.",ctx:"Market theory"},
+  {n:20,en:"Further research is needed to assess the long-term impact of this fiscal stimulus.",es:"Se necesita más investigación para evaluar el impacto a largo plazo de este estímulo fiscal.",ctx:"Research conclusion"}
+];
+
+const matchTerms   = ["Scarcity","GDP","Tariff","Monopoly","Liquidity"];
+const matchDefs    = [
+  {id:'a', text:'The total monetary value of all goods produced within a country.'},
+  {id:'b', text:'A tax on imported goods.'},
+  {id:'c', text:'The limited availability of resources relative to unlimited wants.'},
+  {id:'d', text:'The ease with which an asset is converted to cash.'},
+  {id:'e', text:'A market with a single dominant seller.'}
+];
+const matchAnswers = ['c','a','b','e','d']; // index = term index
+
+const blankData = [
+  {text:"The government announced a _____ to support renewable energy companies.", answer:"subsidy"},
+  {text:"When supply equals demand, the market reaches _____.", answer:"equilibrium"},
+  {text:"A sharp rise in prices is known as _____ and reduces purchasing power.", answer:"inflation"},
+  {text:"The country entered a _____ after two consecutive quarters of GDP decline.", answer:"recession"},
+  {text:"The government used _____ to stimulate the economy through increased spending.", answer:"fiscal policy"},
+  {text:"The _____ of demand measures how sensitive consumers are to price changes.", answer:"elasticity"}
+];
+
+const tfData = [
+  {text:"GDP stands for Gross Domestic Product.", answer:true},
+  {text:"A budget surplus occurs when government spending exceeds revenue.", answer:false},
+  {text:"Deflation refers to a sustained increase in the general price level.", answer:false},
+  {text:"The Law of Demand states that price and quantity demanded are inversely related.", answer:true},
+  {text:"Monetary policy is managed by the central bank, not the government.", answer:true},
+  {text:"Comparative advantage means producing a good with the lowest opportunity cost.", answer:true}
+];
+
+const mcData = [
+  {
+    q:"Which of the following best describes 'opportunity cost'?",
+    opts:["The price paid for a product in the market","The value of the next best alternative foregone","The cost of producing one additional unit","The total expenses of a firm"],
+    answer:1
+  },
+  {
+    q:"What happens to demand when the price of a normal good increases (ceteris paribus)?",
+    opts:["Demand increases","Demand remains the same","Demand decreases","Supply increases"],
+    answer:2
+  },
+  {
+    q:"Which institution is primarily responsible for monetary policy?",
+    opts:["The Ministry of Finance","The World Trade Organization","The Central Bank","The International Monetary Fund"],
+    answer:2
+  }
+];
+
+const transTerms = ["Inflation","Trade Deficit","Opportunity Cost","Monetary Policy","Unemployment Rate"];
+
+// ─── GLOSSARY ────────────────────────────────────────────────────────
+
+function renderGlossary(data) {
+  const grid = document.getElementById('glossGrid');
+  grid.innerHTML = data.map((t,i) => `
+    <div class="term-card" id="tc${i}" onclick="toggleTerm(${i})">
+      <div class="term-en">${t.en}</div>
+      <div class="term-es">${t.es}</div>
+      <div class="term-def">${t.def}</div>
+    </div>
+  `).join('');
+}
+
+function toggleTerm(i) {
+  document.getElementById('tc'+i).classList.toggle('expanded');
+}
+
+function filterGlossary() {
+  const q = document.getElementById('glossSearch').value.toLowerCase();
+  let count = 0;
+  glossaryData.forEach((t,i) => {
+    const card = document.getElementById('tc'+i);
+    const match = !q || t.en.toLowerCase().includes(q) || t.es.toLowerCase().includes(q) || t.def.toLowerCase().includes(q);
+    card.classList.toggle('hidden', !match);
+    if (match) count++;
+  });
+  document.getElementById('termCount').textContent = count;
+}
+
+renderGlossary(glossaryData);
+
+// ─── PHRASES ─────────────────────────────────────────────────────────
+
+const phraseList = document.getElementById('phraseList');
+phraseList.innerHTML = phrasesData.map(p => `
+  <div class="phrase-item" id="ph${p.n}" onclick="togglePhrase(${p.n})">
+    <div class="phrase-header">
+      <div class="phrase-num">${String(p.n).padStart(2,'0')}</div>
+      <div class="phrase-en">${p.en}</div>
+      <div class="phrase-context">${p.ctx}</div>
+      <div class="phrase-arrow">▼</div>
+    </div>
+    <div class="phrase-body">
+      <div class="phrase-es">🇨🇴 ${p.es}</div>
+    </div>
+  </div>
+`).join('');
+
+function togglePhrase(n) {
+  document.getElementById('ph'+n).classList.toggle('open');
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────────
+
+function switchTab(i) {
+  document.querySelectorAll('.activity-panel').forEach((p,j) => p.classList.toggle('active', i===j));
+  document.querySelectorAll('.act-tab').forEach((t,j) => t.classList.toggle('active', i===j));
+}
+
+// ─── MATCHING ────────────────────────────────────────────────────────
+
+let matchSel = {term:null, def:null};
+
+function renderMatch() {
+  const tc = document.getElementById('matchTerms');
+  const dc = document.getElementById('matchDefs');
+  tc.innerHTML = matchTerms.map((t,i) => `
+    <div class="match-item" id="mt${i}" onclick="selectTerm(${i})">
+      <div class="match-term">${i+1}.</div>${t}
+    </div>`).join('');
+  const shuffled = [...matchDefs].sort(()=>Math.random()-.5);
+  dc.innerHTML = shuffled.map(d => `
+    <div class="match-item" id="md${d.id}" data-id="${d.id}" onclick="selectDef('${d.id}')">
+      <span style="color:var(--green);font-weight:700;margin-right:6px;">${d.id})</span>${d.text}
+    </div>`).join('');
+}
+
+let termSel = null;
+const userMatch = {};
+
+function selectTerm(i) {
+  document.querySelectorAll('#matchTerms .match-item').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('mt'+i).classList.add('selected');
+  termSel = i;
+}
+
+function selectDef(id) {
+  if (termSel === null) return;
+  userMatch[termSel] = id;
+  document.querySelectorAll('#matchDefs .match-item').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('md'+id).classList.add('selected');
+  // show in term
+  document.querySelectorAll('#matchTerms .match-item').forEach((el,j) => {
+    if (j===termSel) { el.dataset.chosen = id; el.innerHTML = `<div class="match-term">${j+1}.</div>${matchTerms[j]} <span style="color:var(--green);margin-left:6px">→ ${id}</span>`; }
+  });
+  termSel = null;
+}
+
+function checkMatch() {
+  let correct = 0;
+  matchTerms.forEach((t,i) => {
+    const chosen = userMatch[i];
+    const el = document.getElementById('mt'+i);
+    if (chosen === matchAnswers[i]) { el.classList.add('correct'); correct++; }
+    else if (chosen) { el.classList.add('wrong'); }
+  });
+  const sc = document.getElementById('matchScore');
+  sc.classList.add('show');
+  sc.innerHTML = `Score: <span class="score-val">${correct}/${matchTerms.length}</span> correct`;
+}
+
+function resetMatch() {
+  termSel = null; Object.keys(userMatch).forEach(k=>delete userMatch[k]);
+  document.getElementById('matchScore').classList.remove('show');
+  renderMatch();
+}
+
+renderMatch();
+
+// ─── FILL BLANKS ──────────────────────────────────────────────────────
+
+const blankList = document.getElementById('blankList');
+blankList.innerHTML = blankData.map((b,i) => `
+  <div class="blank-item">
+    <div class="blank-num">${i+1}.</div>
+    <div class="blank-text">${b.text.replace('_____','<input class="blank-input" id="bl'+i+'" type="text" placeholder="…">')}</div>
+  </div>
+`).join('');
+
+function checkBlanks() {
+  let c=0;
+  blankData.forEach((b,i) => {
+    const inp = document.getElementById('bl'+i);
+    inp.classList.remove('correct','wrong');
+    if (inp.value.trim().toLowerCase() === b.answer.toLowerCase()) { inp.classList.add('correct'); c++; }
+    else inp.classList.add('wrong');
+  });
+  const sc=document.getElementById('blankScore');
+  sc.classList.add('show');
+  sc.innerHTML=`Score: <span class="score-val">${c}/${blankData.length}</span> correct`;
+}
+
+function resetBlanks() {
+  blankData.forEach((_,i)=>{const inp=document.getElementById('bl'+i);inp.value='';inp.classList.remove('correct','wrong');});
+  document.getElementById('blankScore').classList.remove('show');
+}
+
+// ─── TRUE/FALSE ────────────────────────────────────────────────────────
+
+const tfList = document.getElementById('tfList');
+tfList.innerHTML = tfData.map((t,i) => `
+  <div class="tf-item">
+    <div class="blank-num">${i+1}.</div>
+    <div class="tf-text">${t.text}</div>
+    <div class="tf-btns">
+      <button class="tf-btn" id="tf${i}T" onclick="selectTF(${i},true)">TRUE</button>
+      <button class="tf-btn" id="tf${i}F" onclick="selectTF(${i},false)">FALSE</button>
+    </div>
+  </div>
+`).join('');
+
+const tfSelections = {};
+
+function selectTF(i, val) {
+  tfSelections[i] = val;
+  document.getElementById('tf'+i+'T').classList.toggle('selected', val===true);
+  document.getElementById('tf'+i+'F').classList.toggle('selected', val===false);
+}
+
+function checkTF() {
+  let c=0;
+  tfData.forEach((t,i) => {
+    const sel = tfSelections[i];
+    if (sel === undefined) return;
+    const correct = sel === t.answer;
+    if (correct) c++;
+    const tBtn = document.getElementById('tf'+i+'T');
+    const fBtn = document.getElementById('tf'+i+'F');
+    tBtn.classList.remove('correct','wrong'); fBtn.classList.remove('correct','wrong');
+    if (sel === true) { tBtn.classList.add(correct?'correct':'wrong'); }
+    else { fBtn.classList.add(correct?'correct':'wrong'); }
+  });
+  const sc=document.getElementById('tfScore');
+  sc.classList.add('show');
+  sc.innerHTML=`Score: <span class="score-val">${c}/${tfData.length}</span> correct`;
+}
+
+function resetTF() {
+  Object.keys(tfSelections).forEach(k=>delete tfSelections[k]);
+  tfData.forEach((_,i)=>{
+    document.getElementById('tf'+i+'T').classList.remove('selected','correct','wrong');
+    document.getElementById('tf'+i+'F').classList.remove('selected','correct','wrong');
+  });
+  document.getElementById('tfScore').classList.remove('show');
+}
+
+// ─── MULTIPLE CHOICE ─────────────────────────────────────────────────
+
+const mcList = document.getElementById('mcList');
+mcList.innerHTML = mcData.map((q,qi) => `
+  <div class="mc-question">
+    <div class="mc-q-text">${qi+1}. ${q.q}</div>
+    <div class="mc-options">
+      ${q.opts.map((o,oi)=>`
+        <div class="mc-opt" id="mc${qi}_${oi}" onclick="selectMC(${qi},${oi})">
+          <div class="mc-letter">${String.fromCharCode(97+oi)})</div>
+          <div class="mc-label">${o}</div>
+        </div>`).join('')}
+    </div>
+  </div>
+`).join('');
+
+const mcSelections = {};
+
+function selectMC(qi,oi) {
+  mcData[qi].opts.forEach((_,j)=>document.getElementById('mc'+qi+'_'+j).classList.remove('selected'));
+  document.getElementById('mc'+qi+'_'+oi).classList.add('selected');
+  mcSelections[qi]=oi;
+}
+
+function checkMC() {
+  let c=0;
+  mcData.forEach((q,qi)=>{
+    const sel=mcSelections[qi];
+    q.opts.forEach((_,oi)=>{
+      const el=document.getElementById('mc'+qi+'_'+oi);
+      el.classList.remove('correct','wrong');
+      if(oi===q.answer) el.classList.add('correct');
+      else if(oi===sel && sel!==q.answer) el.classList.add('wrong');
+    });
+    if(sel===q.answer) c++;
+  });
+  const sc=document.getElementById('mcScore');
+  sc.classList.add('show');
+  sc.innerHTML=`Score: <span class="score-val">${c}/${mcData.length}</span> correct`;
+}
+
+function resetMC() {
+  Object.keys(mcSelections).forEach(k=>delete mcSelections[k]);
+  mcData.forEach((q,qi)=>q.opts.forEach((_,oi)=>document.getElementById('mc'+qi+'_'+oi).classList.remove('selected','correct','wrong')));
+  document.getElementById('mcScore').classList.remove('show');
+}
+
+// ─── TRANSLATE ────────────────────────────────────────────────────────
+
+const transTable = document.getElementById('transTable');
+transTable.innerHTML = transTerms.map((t,i) => `
+  <tr>
+    <td><span class="t-term">${t}</span></td>
+    <td><input class="trans-input" placeholder="Traducción…"></td>
+    <td><input class="trans-input" placeholder="Write a sentence…"></td>
+  </tr>
+`).join('');
+</script>
+</body>
+</html>
